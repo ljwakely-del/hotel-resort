@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ROI Calculator for the Hospitality Industry | Magic Hour 360°</title>
+<meta name="claude:search" content="Break-even calculator for hotels and resorts showing how many extra room nights or extra bookings it takes to pay back the cost of Magic Hour 360° imagery. Two very large numbers, a dot visual and inputs for project cost, room rate, stay length and optional extra guest spend. Similar to a payback or ROI calculator.">
+<style>
+:root{--bg:#eeece6;--card:#fff;--ink:#1a2638;--muted:#5f6b7c;--line:#e0dcd2;--field:#f4f5f6;--navy:#0d182a;--gold:#d3ae67;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1220;--card:#14223a;--ink:#e8edf4;--muted:#9fabbd;--line:#26364f;--field:#1b2c47}}
+:root[data-theme="dark"]{--bg:#0a1220;--card:#14223a;--ink:#e8edf4;--muted:#9fabbd;--line:#26364f;--field:#1b2c47}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 16px 48px}
+.brand{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.14em;margin:4px 2px 8px}
+.ttl{font-size:clamp(26px,4.6vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 2px 20px;max-width:760px}
+.hero{background:radial-gradient(120% 120% at 15% 0%,#1d3354,var(--navy) 60%);color:#fff;border-radius:20px;padding:clamp(24px,5vw,48px);border-bottom:5px solid var(--gold)}
+.hero h1{margin:0 0 6px;font-size:clamp(20px,3vw,28px);font-weight:600;color:#d9e0ea;max-width:640px;letter-spacing:-.01em}
+.hero .cost{font-size:15px;color:#aeb9c9;margin:0 0 26px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(12px,3vw,34px);align-items:center}
+.or{font-size:18px;color:#8794a8;font-weight:600}
+.big{font-size:clamp(76px,16vw,170px);font-weight:800;line-height:.95;letter-spacing:-.05em;color:var(--gold)}
+.what{font-size:clamp(16px,2.2vw,22px);font-weight:700;margin-top:6px}
+.pace{font-size:14px;color:#aeb9c9;margin-top:4px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:18px;max-height:112px;overflow:hidden}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+.dots.m i{width:18px;height:18px;border-radius:5px;background:#fff}
+.more{font-size:13px;color:#aeb9c9;margin-top:8px}
+.foot{margin:26px 0 0;font-size:15px;color:#d9e0ea;border-top:1px solid #ffffff26;padding-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.in{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.in:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #d3ae6740}
+.in span{padding:0 12px;background:var(--field);color:var(--muted);display:flex;align-items:center;border-right:1px solid var(--line);min-width:38px;justify-content:center;font-size:13px}
+.in input,.in select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);padding:12px;font-size:16px;font-family:inherit}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.cur{max-width:320px;margin-bottom:14px}
+.note{font-size:12px;color:var(--muted);margin:18px 2px 0}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.or{text-align:left}}
+@media print{body{background:#fff}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">MAGIC HOUR 360°</div>
+<h1 class="ttl">ROI Calculator for the hospitality industry</h1>
+
+<section class="card">
+ <h2>Your figures</h2>
+ <p class="sub">Change any number and the result updates instantly below.</p>
+ <div class="field cur"><label for="currency">Currency</label><div class="in"><select id="currency"><option value="GBP">GBP · £ British Pound</option><option value="EUR">EUR · € Euro</option><option value="USD">USD · $ US Dollar</option><option value="THB">THB · ฿ Thai Baht</option><option value="AED">AED · د.إ UAE Dirham</option><option value="ZAR">ZAR · R South African Rand</option><option value="AUD">AUD · $ Australian Dollar</option></select></div></div>
+ <div class="grid">
+  <div class="field"><label for="cost">Project cost</label><div class="in"><span class="sym">£</span><input id="cost" type="number" inputmode="decimal" min="0" step="100" value="5000"></div></div>
+  <div class="field"><label for="rate">Average room rate per night</label><div class="in"><span class="sym">£</span><input id="rate" type="number" inputmode="decimal" min="0" step="1" value="180"></div></div>
+  <div class="field"><label for="stay">Average stay</label><div class="in"><span>nights</span><input id="stay" type="number" inputmode="decimal" min="0" step="1" value="2"></div></div>
+  <div class="field"><label for="extra">Extra spend per stay (spa, dining; optional)</label><div class="in"><span class="sym">£</span><input id="extra" type="number" inputmode="decimal" min="0" step="1" value="0"></div></div>
+ </div>
+ <div class="hint">Extra spend is optional. Add the typical spa, dining or activity spend per stay if you want it counted.</div>
+</section>
+
+<section class="hero" aria-live="polite">
+ <h1>Extra business needed to pay for your 360° imagery</h1>
+ <p class="cost" id="cost2"></p>
+ <div class="pair">
+  <div>
+   <div class="big" id="nights">—</div>
+   <div class="what">extra room nights</div>
+   <div class="pace" id="nPace"></div>
+   <div class="dots" id="nDots"></div><div class="more" id="nMore"></div>
+  </div>
+  <div class="or">or</div>
+  <div>
+   <div class="big" id="books">—</div>
+   <div class="what" id="bWhat">extra bookings</div>
+   <div class="pace" id="bPace"></div>
+   <div class="dots m" id="bDots"></div>
+  </div>
+ </div>
+ <p class="foot">Either one on its own covers the full cost. Everything after that is return.</p>
+</section>
+<p class="note">An illustrative break-even calculation, not a forecast or a guarantee of bookings. It compares extra booking revenue with the project cost and does not deduct running costs, so use your average realised rate for a more cautious view. It assumes the extra bookings are attributable to the 360° content.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),num=id=>{const e=$(id);return e?Math.max(0,Number(e.value)||0):0};
+const SYM={GBP:'£',EUR:'€',USD:'$',THB:'฿',AED:'د.إ',ZAR:'R',AUD:'$'};
+const fmt=n=>n.toLocaleString();
+function dots(el,n,cap){el.innerHTML=new Array(Math.min(n,cap)).fill('<i></i>').join('')}
+function calc(){
+ const cur=$('currency').value;
+ document.querySelectorAll('.sym').forEach(x=>x.textContent=SYM[cur]);
+ const money=n=>new Intl.NumberFormat(undefined,{style:'currency',currency:cur,maximumFractionDigits:0}).format(n);
+ const cost=num('cost'),rate=num('rate'),stay=Math.max(1,num('stay')),extra=num('extra');
+ const perStay=rate*stay+extra,perNight=perStay/stay;
+ const b=perStay>0&&cost>0?Math.ceil(cost/perStay):null,n=perNight>0&&cost>0?Math.ceil(cost/perNight):null;
+ $('cost2').textContent=cost>0?'Investment to recover: '+money(cost):'Enter a project cost to begin.';
+ $('nights').textContent=n===null?'—':fmt(n);
+ $('books').textContent=b===null?'—':fmt(b);
+ $('bWhat').textContent=b===1?'extra booking':'extra bookings';
+ $('nPace').textContent=n===null?'':(n/52>=1?'About '+(n/52).toFixed(1)+' a week for a year':'About one every '+(52/n).toFixed(1)+' weeks for a year');
+ $('bPace').textContent=b===null?'':(b===1?'One booking in the whole year':(b>=12?'About '+(b/12).toFixed(1)+' a month for a year':'About one every '+(12/b).toFixed(1)+' months'));
+ dots($('nDots'),n||0,120);$('nMore').textContent=n&&n>120?'Each dot is a night. Showing the first 120 of '+fmt(n)+'.':(n?'Each dot is one booked night.':'');
+ dots($('bDots'),b||0,60);
+}
+['cost','rate','stay','extra'].forEach(i=>{const e=$(i);if(e)e.addEventListener('input',calc)});
+$('currency').addEventListener('change',calc);calc();
+</script>
+</body>
+</html>
